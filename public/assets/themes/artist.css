@@ -1,0 +1,44 @@
+/* The Artist theme */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0b0b0b;--paper:#f6f3ea;--sun:#ffd91a;--dim:#9b978c;--line:#2a2926}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{color:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+.hero{position:relative;height:88vh;height:88svh;min-height:480px;max-height:900px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:var(--x) 30%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(11,11,11,.55) 72%,var(--ink))}
+.title{position:absolute;z-index:1;left:0;right:0;bottom:0;max-width:1100px;margin:0 auto;padding:0 20px}
+.place{color:var(--sun);font-weight:700;font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(56px,17vw,132px);line-height:.86;letter-spacing:-.045em;font-weight:800;text-transform:uppercase}
+h1 span{display:block}
+h1 span+span{color:var(--sun)}
+
+main{max-width:720px;margin:0 auto;padding:28px 20px calc(36px + env(safe-area-inset-bottom))}
+.bio{font-size:clamp(20px,5.4vw,27px);line-height:1.35;font-weight:600;letter-spacing:-.01em}
+
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.socials a{border:1.5px solid var(--line);border-radius:99px;padding:11px 20px;font-weight:700;font-size:15px;transition:background .15s,color .15s,border-color .15s}
+.socials a:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+
+h2{margin:52px 0 6px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+ol{list-style:none}
+li{border-bottom:1px solid var(--line)}
+li a{display:flex;align-items:center;gap:16px;padding:18px 8px;transition:background .15s,color .15s}
+.n{width:2.2em;color:var(--dim);font-weight:700;font-variant-numeric:tabular-nums}
+.t{flex:1;min-width:0;font-size:clamp(21px,5.6vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.t small{display:block;margin-top:2px;font-size:13px;font-weight:500;letter-spacing:0;color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+.go{font-size:22px;color:var(--sun)}
+li a:hover{background:var(--sun);color:var(--ink)}
+li a:hover :is(.n,.go,small){color:var(--ink)}
+
+footer{margin-top:56px;text-align:center;color:var(--dim);font-size:13px}
+footer>a{display:inline-block;color:var(--paper);font-weight:800;font-size:16px;margin-bottom:6px}
+footer p a{text-decoration:underline}
+
+h1,.place{overflow-wrap:anywhere}
+.hero.bare{height:auto;min-height:0;padding-top:96px;background:radial-gradient(120% 100% at 80% 0,#3a3208,var(--ink) 70%)}
+.hero.bare::after{display:none}
+.bare .title{position:static}
+@media(min-width:900px){.hero:not(.bare,.flip) .title{max-width:none;padding:0 6vw;text-align:right}.flip .title{max-width:none;padding:0 6vw}}

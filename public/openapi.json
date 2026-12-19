@@ -1,0 +1,235 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Linkly API",
+  "version": "1",
+  "description": "Manage one linkly.page account. 120 requests a minute."
+ },
+ "servers": [
+  {
+   "url": "https://linkly.page/api/v1"
+  }
+ ],
+ "security": [
+  {
+   "token": []
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "token": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ },
+ "paths": {
+  "/me": {
+   "get": {
+    "operationId": "getPage",
+    "summary": "Page, profile and totals",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Missing or wrong token"
+     },
+     "422": {
+      "description": "Invalid input"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "updateProfile",
+    "summary": "Change name, bio or theme",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Missing or wrong token"
+     },
+     "422": {
+      "description": "Invalid input"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "bio": {
+          "type": "string"
+         },
+         "theme": {
+          "type": "string"
+         }
+        },
+        "required": []
+       }
+      }
+     }
+    }
+   }
+  },
+  "/links": {
+   "get": {
+    "operationId": "listLinks",
+    "summary": "List links",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Missing or wrong token"
+     },
+     "422": {
+      "description": "Invalid input"
+     }
+    }
+   },
+   "post": {
+    "operationId": "addLink",
+    "summary": "Add a link",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Missing or wrong token"
+     },
+     "422": {
+      "description": "Invalid input"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "title",
+         "url"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/links/{id}": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ],
+   "patch": {
+    "operationId": "updateLink",
+    "summary": "Change a link",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Missing or wrong token"
+     },
+     "422": {
+      "description": "Invalid input"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         }
+        },
+        "required": []
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteLink",
+    "summary": "Delete a link",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Missing or wrong token"
+     },
+     "422": {
+      "description": "Invalid input"
+     }
+    }
+   }
+  },
+  "/links/order": {
+   "put": {
+    "operationId": "reorderLinks",
+    "summary": "Set link order",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Missing or wrong token"
+     },
+     "422": {
+      "description": "Invalid input"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "ids": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         }
+        },
+        "required": [
+         "ids"
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

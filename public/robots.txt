@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /dashboard
+Disallow: /go/
+
+Sitemap: https://linkly.page/sitemap.xml

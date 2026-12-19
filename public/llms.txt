@@ -1,0 +1,10 @@
+# Linkly (linkly.page)
+
+> Link-in-bio pages at linkly.page/<name>. Account owners can manage their own page by API.
+
+- [API and CLI guide](https://linkly.page/developers)
+- [OpenAPI description](https://linkly.page/openapi.json)
+- [Command line tool and MCP server](https://linkly.page/cli/linkly.py)
+
+Authentication: "Authorization: Bearer <token>". The account owner creates the token in their dashboard.
+Base URL: https://linkly.page/api/v1
